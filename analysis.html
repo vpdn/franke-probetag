@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franke Probetag – Research Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+           TUFTE-INSPIRED STYLESHEET
+           Based on Edward Tufte's principles:
+           - Maximise data-ink ratio
+           - Use the margin for notes
+           - Let the content breathe
+           ═══════════════════════════════════════════ */
+
+        :root {
+            --body-width: 640px;
+            --margin-width: 280px;
+            --gap: 40px;
+            --full-width: calc(var(--body-width) + var(--gap) + var(--margin-width));
+            --bg: #fffff8;
+            --text: #111;
+            --text-light: #555;
+            --text-muted: #888;
+            --link: #a00;
+            --border: #ccc;
+            --aside-bg: transparent;
+            --red: #a00;
+            --red-light: #fef2f2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Crimson Pro', 'Georgia', serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+            counter-reset: sidenote-counter;
+        }
+
+        /* ─── LAYOUT ─── */
+        article {
+            max-width: var(--full-width);
+            margin: 0 auto;
+            padding: 60px 24px 100px;
+        }
+
+        section {
+            margin-top: 56px;
+        }
+
+        p, ul, ol, blockquote, table, .question-block, pre {
+            width: var(--body-width);
+            max-width: 100%;
+        }
+
+        p { margin-bottom: 1.2em; }
+
+        /* ─── TYPOGRAPHY ─── */
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 16px;
+            padding-top: 8px;
+            border-top: none;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            margin-top: 32px;
+            font-style: normal;
+            font-family: 'Source Sans 3', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .author {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        strong { font-weight: 600; }
+        em { font-style: italic; }
+
+        /* ─── EPIGRAPH ─── */
+        .epigraph {
+            margin: 32px 0 48px;
+            padding-left: 28px;
+            border-left: none;
+        }
+        .epigraph blockquote {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .epigraph .attribution {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ─── SIDENOTES (Tufte's signature) ─── */
+        .sidenote, .marginnote {
+            float: right;
+            clear: right;
+            margin-right: calc(-1 * (var(--margin-width) + var(--gap)));
+            width: var(--margin-width);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .sidenote {
+            counter-increment: sidenote-counter;
+        }
+
+        .sidenote::before {
+            content: counter(sidenote-counter);
+            font-size: 0.65rem;
+            position: relative;
+            top: -0.4em;
+            font-weight: 600;
+            color: var(--red);
+            margin-right: 3px;
+        }
+
+        sup.sidenote-ref {
+            font-size: 0.65rem;
+            color: var(--red);
+            font-weight: 600;
+            cursor: help;
+            counter-increment: sidenote-counter;
+        }
+
+        sup.sidenote-ref::after {
+            content: counter(sidenote-counter);
+        }
+
+        /* Mobile: toggle sidenotes inline */
+        input.margin-toggle { display: none; }
+        label.margin-toggle { display: none; }
+
+        /* ─── FIGURES (full-width) ─── */
+        figure {
+            margin: 28px 0;
+            width: var(--body-width);
+            max-width: 100%;
+        }
+        figure.fullwidth {
+            width: var(--full-width);
+            max-width: calc(100vw - 48px);
+        }
+        figcaption {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        /* ─── TABLES (Tufte: no vertical rules) ─── */
+        table {
+            border-collapse: collapse;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.85rem;
+            width: 100%;
+            margin: 20px 0 28px;
+        }
+        table.fullwidth { width: var(--full-width); max-width: calc(100vw - 48px); }
+        th {
+            text-align: left;
+            padding: 8px 12px 8px 0;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--text);
+        }
+        td {
+            padding: 7px 12px 7px 0;
+            border-bottom: 1px solid #e8e8e0;
+            color: var(--text);
+            vertical-align: top;
+        }
+        tr:last-child td { border-bottom: 2px solid var(--text); }
+        tr.highlight td { font-weight: 600; background: var(--red-light); }
+
+        /* ─── LISTS ─── */
+        ul, ol { padding-left: 22px; margin-bottom: 1.2em; }
+        li { margin-bottom: 0.4em; }
+        li::marker { color: var(--text-muted); }
+
+        /* ─── BLOCKQUOTES ─── */
+        blockquote {
+            margin: 20px 0;
+            padding: 0 0 0 24px;
+            border-left: 3px solid #ddd;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        /* ─── CODE ─── */
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82em;
+            background: #f0f0e8;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        /* ─── QUESTION BLOCKS ─── */
+        .question-block {
+            margin: 24px 0;
+            padding: 20px 24px;
+            background: #fafaf5;
+            border: 1px solid #e8e8e0;
+            border-radius: 4px;
+        }
+        .question-block .q-label {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--red);
+            margin-bottom: 6px;
+        }
+        .question-block .q-text {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .question-block .q-rationale {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        .question-block .q-rationale strong { color: var(--text); }
+
+        /* ─── ANALYSIS BLOCKS ─── */
+        .analysis-block {
+            margin: 28px 0;
+            padding: 24px;
+            background: var(--red-light);
+            border-left: 4px solid var(--red);
+            border-radius: 0 4px 4px 0;
+        }
+        .analysis-block .a-label {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--red);
+            margin-bottom: 6px;
+        }
+        .analysis-block p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            width: 100%;
+        }
+
+        /* ─── SECTION DIVIDERS ─── */
+        .section-divider {
+            width: var(--body-width);
+            max-width: 100%;
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 56px 0 0;
+        }
+
+        /* ─── KEY FACTS GRID ─── */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0 28px;
+            width: var(--full-width);
+            max-width: calc(100vw - 48px);
+        }
+        .fact-card {
+            padding: 16px 18px;
+            border: 1px solid #e8e8e0;
+            border-radius: 4px;
+            background: #fafaf5;
+        }
+        .fact-card .fact-num {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1.2;
+        }
+        .fact-card .fact-label {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        /* ─── TOC ─── */
+        .toc {
+            margin: 32px 0 48px;
+            padding: 20px 24px;
+            border: 1px solid #e8e8e0;
+            border-radius: 4px;
+            background: #fafaf5;
+            width: var(--body-width);
+            max-width: 100%;
+        }
+        .toc h3 { margin-top: 0; margin-bottom: 12px; }
+        .toc ol {
+            padding-left: 20px;
+            margin-bottom: 0;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.88rem;
+        }
+        .toc li { margin-bottom: 4px; }
+        .toc a { color: var(--text); }
+        .toc a:hover { color: var(--red); }
+
+        /* ─── PRINT ─── */
+        @media print {
+            body { font-size: 11pt; }
+            article { padding: 0; max-width: 100%; }
+            .sidenote, .marginnote {
+                float: none; display: block; width: 100%;
+                margin: 8px 0; padding: 8px 0 8px 16px;
+                border-left: 2px solid #ddd;
+            }
+        }
+
+        /* ─── MOBILE ─── */
+        @media (max-width: 1000px) {
+            .sidenote, .marginnote {
+                float: none;
+                display: block;
+                width: 100%;
+                max-width: var(--body-width);
+                margin: 12px 0 12px 0;
+                padding: 10px 14px;
+                background: #fafaf5;
+                border-left: 2px solid #ddd;
+                border-radius: 0 4px 4px 0;
+            }
+            figure.fullwidth, table.fullwidth, .facts-grid {
+                width: 100%;
+            }
+        }
+        @media (max-width: 700px) {
+            body { font-size: 16px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.3rem; }
+            .facts-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<article>
+
+<!-- ═══════════════ TITLE ═══════════════ -->
+<header>
+    <h1>Franke Foodservice Systems<br>Probetag Analysis</h1>
+    <p class="subtitle">A preparatory research document for the Technical Learning &amp; Development Specialist position at the Foodservice Systems EMEA headquarters in Bad Sackingen, Germany.</p>
+    <p class="author">Compiled February 2026 &middot; Sources: Franke corporate publications, Glassdoor, Indeed, LinkedIn, SBTi registry, press releases</p>
+</header>
+
+<div class="epigraph">
+    <blockquote>&ldquo;We transform change into opportunities to shape a better living.&rdquo;</blockquote>
+    <p class="attribution">&mdash; Franke Group purpose statement</p>
+</div>
+
+<!-- ═══════════════ TOC ═══════════════ -->
+<nav class="toc">
+    <h3>Contents</h3>
+    <ol>
+        <li><a href="#s1">Corporate Structure &amp; Financials</a></li>
+        <li><a href="#s2">Foodservice Systems: The Division in Detail</a></li>
+        <li><a href="#s3">The L&amp;D Infrastructure You Would Inherit</a></li>
+        <li><a href="#s4">The Role: What the Job Listing Actually Says</a></li>
+        <li><a href="#s5">Culture, Values &amp; Employee Sentiment</a></li>
+        <li><a href="#s6">Market Forces Shaping the Training Need</a></li>
+        <li><a href="#s7">Strategic Analysis: Three Hypotheses for the Probetag</a></li>
+        <li><a href="#s8">Factual Questions: What You Should Ask and Why</a></li>
+        <li><a href="#s9">Risk Factors &amp; Open Questions</a></li>
+    </ol>
+</nav>
+
+<div class="facts-grid">
+    <div class="fact-card"><div class="fact-num">CHF 2.21B</div><div class="fact-label">Group revenue (2024), down from CHF 2.42B in 2023</div></div>
+    <div class="fact-card"><div class="fact-num">8,000+</div><div class="fact-label">Employees across 33 countries</div></div>
+    <div class="fact-card"><div class="fact-num">CHF 1,087M</div><div class="fact-label">Foodservice Systems revenue (2023) &mdash; 45% of Group</div></div>
+    <div class="fact-card"><div class="fact-num">~1,800</div><div class="fact-label">Employees in Foodservice Systems division</div></div>
+    <div class="fact-card"><div class="fact-num">1911</div><div class="fact-label">Founded in Rorschach, Switzerland</div></div>
+    <div class="fact-card"><div class="fact-num">1972</div><div class="fact-label">First McDonald's kitchen installed in Munich</div></div>
+    <div class="fact-card"><div class="fact-num">45</div><div class="fact-label">Apprentices trained annually at Bad Sackingen</div></div>
+    <div class="fact-card"><div class="fact-num">3,100</div><div class="fact-label">LinkedIn Learning users at Franke (2020 data)</div></div>
+</div>
+
+<!-- ═══════════════ SECTION 1 ═══════════════ -->
+<hr class="section-divider" id="s1">
+<section>
+    <h2>I. Corporate Structure &amp; Financials</h2>
+
+    <p>
+        Franke Group is a privately held Swiss company, 100% owned through <strong>Artemis Holding AG</strong>, the investment vehicle of billionaire Michael Pieper.<sup class="sidenote-ref"></sup>
+        <span class="sidenote">Forbes ranks Pieper at #751 globally (2025). His fortune derives primarily from Franke and Artemis's other industrial holdings. The private ownership structure means Franke faces no quarterly earnings pressure, which has historically enabled longer-term strategic investments.</span>
+        A generational transition is underway: son Alexander Pieper assumed the Board Chairmanship in 2023, while daughter Nina Pieper serves as Vice Chair of Artemis. The company describes itself as family-owned through four generations, though the Pieper family acquired control rather than founding it.
+    </p>
+
+    <p>
+        Hermann Franke founded the business in 1911 as a plumbing workshop in Rorschach, on the shores of Lake Constance. The pivotal transformation came in 1972 when Franke installed the first McDonald's kitchen in Munich<sup class="sidenote-ref"></sup><span class="sidenote">This single event defined the Foodservice Systems division. The McDonald's relationship remains foundational fifty-four years later, though Franke has diversified into other QSR chains, convenience stores, and supermarkets.</span> &mdash; a relationship that catalyzed the Foodservice Systems division and remains central to its business today.
+    </p>
+
+    <p>The Group is organized into three divisions:</p>
+
+    <figure class="fullwidth">
+        <table class="fullwidth">
+            <thead>
+                <tr>
+                    <th>Division</th>
+                    <th>2023 Revenue</th>
+                    <th>Share</th>
+                    <th>Head</th>
+                    <th>HQ</th>
+                    <th>Key Fact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight">
+                    <td><strong>Foodservice Systems</strong></td>
+                    <td>CHF 1,087M</td>
+                    <td>45%</td>
+                    <td>Peter Revesz</td>
+                    <td>Bad Sackingen (EMEA)</td>
+                    <td>Largest division; McDonald's since 1972</td>
+                </tr>
+                <tr>
+                    <td>Home Solutions</td>
+                    <td>CHF 932M</td>
+                    <td>39%</td>
+                    <td>Corrado Mura (Jan 2026&ndash;)</td>
+                    <td>Aarburg, CH</td>
+                    <td>Mythos Masterpiece &mdash; Kitchen Innovation Award 2023</td>
+                </tr>
+                <tr>
+                    <td>Coffee Systems</td>
+                    <td>CHF 403M</td>
+                    <td>17%</td>
+                    <td>Marco Zancolo</td>
+                    <td>Aarburg, CH</td>
+                    <td>Only division that grew in 2023 (+16.1%)</td>
+                </tr>
+                <tr>
+                    <td><strong>Group Total</strong></td>
+                    <td><strong>CHF 2,422M</strong></td>
+                    <td><strong>100%</strong></td>
+                    <td colspan="3">CEO: Patrik Wohlhauser &middot; CHRO: Beat Sigrist</td>
+                </tr>
+            </tbody>
+        </table>
+        <figcaption>Revenue figures are from 2023, the most recent year with divisional breakdown. Total 2024 revenue was CHF 2.21B, representing a decline of approximately 8.7%.</figcaption>
+    </figure>
+
+    <p>
+        Recent strategic moves signal an acquisition-driven growth playbook: the <strong>WESCO Group</strong> purchase in late 2024 (premium extractor hoods, ~280 employees, CHF 97M revenue) and the <strong>Nokite</strong> acquisition in December 2024 (Chinese stainless-steel taps). A <strong>new manufacturing facility in Mexico</strong> opened in July 2025, suggesting continued investment in North American capacity despite the revenue decline.
+    </p>
+
+    <div class="analysis-block">
+        <div class="a-label">Analysis</div>
+        <p>
+            The revenue contraction from CHF 2.42B to CHF 2.21B deserves attention. For an L&D professional, this means two things: first, cost consciousness may affect training budgets, and second, efficiency gains through better training become a stronger selling point. The fact that Franke is still hiring for L&D roles during a downturn suggests the function is viewed as strategic rather than discretionary. This is a point worth noting internally but not raising directly during the Probetag.
+        </p>
+    </div>
+
+</section>
+
+<!-- ═══════════════ SECTION 2 ═══════════════ -->
+<hr class="section-divider" id="s2">
+<section>
+    <h2>II. Foodservice Systems: The Division in Detail</h2>
+
+    <p>
+        This section is the most important in this document. The Technical L&D Specialist role sits within Franke Foodservice Systems &mdash; not Coffee Systems, not Home Solutions. The job listing states explicitly: <em>&ldquo;In unserer Division Franke Foodservice Systems dreht sich alles um ma&szlig;geschneiderte Losungen fur die Systemgastronomie.&rdquo;</em><sup class="sidenote-ref"></sup><span class="sidenote">Systemgastronomie &mdash; literally "system gastronomy" &mdash; refers to standardized, chain-operated restaurant systems. The German QSR market is dominated by McDonald's, Burger King, and an increasing number of Asian and Middle Eastern fast-casual chains.</span>
+    </p>
+
+    <p>
+        Foodservice Systems is Franke's <strong>largest division by revenue</strong> (CHF 1,087M, 45% of group) with approximately 1,800 employees. The Bad Sackingen site (Jurastrasse 3-5, 79713) serves as the <strong>EMEA headquarters</strong>. The location is significant: it sits in Baden-Wurttemberg near the Swiss border, roughly 30 minutes from Franke's global headquarters in Aarburg, Aargau.
+    </p>
+
+    <h3>Core Business</h3>
+    <p>
+        The division provides <strong>turnkey kitchen solutions</strong> for quick-service restaurants (QSRs), convenience stores, and supermarkets. This ranges from individual equipment (industrial fryers, noodle cookers, vent hoods, dispensers, stainless-steel bowls) to complete kitchen design, installation, and ongoing service. The customer base spans global QSR chains (McDonald's being the foundational account), convenience store operators, commercial kitchen installers, and supermarket chains.
+    </p>
+
+    <h3>Strategic Expansion</h3>
+    <p>
+        The division is actively expanding from its traditional QSR stronghold into <strong>convenience stores and supermarket segments</strong>. This is a strategic growth play that directly impacts L&D: new customer segments mean new product configurations, new technical requirements, and new training audiences.<sup class="sidenote-ref"></sup><span class="sidenote">This expansion creates an ideal talking point for the Probetag. You can position yourself as someone who understands that entering new markets requires systematic knowledge transfer &mdash; exactly what a Technical L&D Specialist enables.</span>
+    </p>
+
+    <h3>Bad Sackingen Site: L&D Infrastructure</h3>
+    <p>
+        The site trains approximately <strong>45 apprentices annually across 7 disciplines</strong> and partners with DHBW Lorrach (Duale Hochschule Baden-Wurttemberg) for dual-study programs. This signals a strong existing L&D infrastructure. The site also provides warranty management, in-house technical training, tailored preventive maintenance programs, and service event reviews. The HR contact is <strong>Florian Goronzi</strong> (07761 5533 5112).
+    </p>
+
+    <div class="analysis-block">
+        <div class="a-label">Analysis</div>
+        <p>
+            The diversity of training audiences at Bad Sackingen is striking: apprentices across 7 disciplines, dual-study students, internal technicians, sales staff, external service partners, and customer personnel. This creates a genuinely complex L&D challenge that rewards systematic thinking and scalable design. During the Probetag, demonstrating that you grasp this multi-audience complexity will differentiate you from candidates who think of L&D as simply &ldquo;making courses.&rdquo;
+        </p>
+    </div>
+
+    <h3>Coffee Systems: Why You Should Still Know It</h3>
+    <p>
+        While Coffee Systems is not your division, it shares the Franke brand, values, and some operational infrastructure. More importantly, Coffee Systems offers a <strong>model of sophisticated technical training</strong> that may inform what Foodservice Systems aspires to build.
+    </p>
+
+    <p>
+        Coffee Systems produces fully automatic, semi-automatic, and traditional professional machines. Key product lines include the <strong>A Line</strong> (A300 through A1000), the <strong>Mytico</strong> line (a &ldquo;BeyondTraditional&rdquo; category blending Italian espresso aesthetics with Swiss automation), and machines from sister brand <strong>Dalla Corte</strong> in Milan. Proprietary technologies include iQFlow&trade; (real-time extraction control), FoamMaster&trade; (barista-grade milk foaming), and IndividualMilk Technology (zero cross-contamination dual milk lines).<sup class="sidenote-ref"></sup><span class="sidenote">Each of these proprietary technologies creates specific training needs: baristas and technicians need to understand and troubleshoot them. This is a concrete example of how product innovation drives L&D demand &mdash; a dynamic that applies equally to Foodservice Systems equipment.</span>
+    </p>
+
+</section>
+
+<!-- ═══════════════ SECTION 3 ═══════════════ -->
+<hr class="section-divider" id="s3">
+<section>
+    <h2>III. The L&amp;D Infrastructure You Would Inherit</h2>
+
+    <p>
+        Franke's L&D function is more developed than many mid-sized manufacturers. Understanding what already exists is critical for positioning yourself as someone who builds on foundations rather than proposing to reinvent the wheel.
+    </p>
+
+    <p>
+        <strong>Kirill Bourovoi</strong> serves as Franke Group Head of Learning &amp; Development, setting the global strategy. His stated vision is developing <em>&ldquo;a culture of self-paced lifelong learning.&rdquo;</em>
+    </p>
+
+    <h3>LinkedIn Learning (Primary E-Learning Platform)</h3>
+    <p>
+        Deployed since 2017 and extended to all computer users globally in 2020. In that year, approximately 3,100 employees used the platform, averaging 4.5 hours of training each across 40,000+ course completions. The platform offers 13,000+ courses in 7 languages, and Franke can upload custom business-specific content.<sup class="sidenote-ref"></sup><span class="sidenote">The 4.5 hours average is relatively low by corporate L&D standards. This might indicate early-stage adoption, competing priorities, or that LinkedIn Learning serves as a supplementary rather than primary training channel. It could also be an area of opportunity for the role you're interviewing for.</span>
+        The Bad Sackingen job listing specifically mentions full LinkedIn Learning access with <strong>dedicated learning time during work hours</strong> &mdash; a concrete benefit that signals organizational commitment.
+    </p>
+
+    <h3>Franke Academy</h3>
+    <p>
+        The umbrella brand for internal training and development partnerships. CHRO Beat Sigrist calls it &ldquo;first-class opportunities for training and development&rdquo; through internal and external programs. The brand appears across job listings and employer branding materials, though the specifics of its structure, catalog, and delivery remain opaque from external sources.
+    </p>
+
+    <h3>CoffeeHub (Coffee Systems)</h3>
+    <p>
+        A dedicated online technical training platform at coffeehub.franke.com, offering structured certification paths including &ldquo;Franke Technical Certification Training&rdquo; at base level, formal certification exams, and customer-specific learning paths (e.g., one tailored for McDonald's In-House Technicians). The Coffee Competence Program, launched mid-2018 by Inga Schaper (who helped develop the SCA Coffee Skills Program), offers workshops, train-the-trainer seminars, and customer advisory services.
+    </p>
+
+    <div class="analysis-block">
+        <div class="a-label">Analysis</div>
+        <p>
+            CoffeeHub represents a mature digital training platform with certification paths, customer-specific content, and exam infrastructure. The question worth asking &mdash; and the one that could demonstrate your strategic thinking during the Probetag &mdash; is whether Foodservice Systems has anything comparable, or whether building one is part of the group-wide LMS project. If Coffee Systems has CoffeeHub and Foodservice Systems does not have an equivalent, that represents both a gap and an opportunity that directly relates to this role.
+        </p>
+    </div>
+
+    <h3>Other Talent Programs</h3>
+    <ul>
+        <li><strong>Graduate &amp; Early Career (GEC) Program:</strong> 18-month structured program launched 2021, featuring external coaching, internal mentoring, leader shadowing, and university partnerships at St. Gallen, Neuchatel, and Bocconi.</li>
+        <li><strong>Leader development:</strong> Over 290 employees developed as leaders in 2024 through targeted training.</li>
+        <li><strong>Franke Engineer Training Academy (UK):</strong> Blended approach combining hands-on field experience with classroom learning at their St Albans office.</li>
+    </ul>
+</section>
+
+<!-- ═══════════════ SECTION 4 ═══════════════ -->
+<hr class="section-divider" id="s4">
+<section>
+    <h2>IV. The Role: What the Job Listing Actually Says</h2>
+
+    <p>
+        The listing describes a <strong>part-time</strong> Technical L&D Specialist within Foodservice Systems at Bad Sackingen, with a 60% office / 40% mobile hybrid arrangement. The &ldquo;Technical&rdquo; in the title is significant: this is not a generic HR-adjacent learning role. It implies translating complex product and equipment knowledge into effective training content.
+    </p>
+
+    <h3>Responsibilities (verbatim from listing, translated)</h3>
+    <ol>
+        <li>Design and optimize learning formats, both new and existing</li>
+        <li>Manage e-learning services and coordinate with stakeholders</li>
+        <li>Develop field tests and support market entry of new training offerings</li>
+        <li>Advance digital learning solutions as part of the <strong>group-wide LMS project team</strong></li>
+        <li>Support junior talent development and help shape their responsibilities</li>
+        <li>Conduct customer surveys, analyze results, and derive actionable measures</li>
+        <li>Maintain quality documentation for compliance purposes</li>
+        <li>Handle training administration and qualification management</li>
+    </ol>
+
+    <h3>Requirements</h3>
+    <ul>
+        <li>Strong communication skills</li>
+        <li>Multi-project management ability</li>
+        <li>Structured, solution-oriented working style</li>
+        <li>Experience with agile project methodologies</li>
+        <li>Comfort with digital learning tools</li>
+    </ul>
+
+    <div class="analysis-block">
+        <div class="a-label">Analysis: Reading Between the Lines</div>
+        <p>
+            Three responsibilities stand out as particularly significant. First, the <strong>group-wide LMS project</strong> (item 4) signals that this role has cross-divisional visibility &mdash; you would not be siloed within Foodservice Systems. Second, <strong>customer surveys and field tests</strong> (items 3 and 6) mean this role bridges L&D and product/market &mdash; it's not purely internal training. Third, <strong>agile methodologies</strong> in the requirements suggest that Franke's L&D function is modernizing its delivery approach, moving away from traditional waterfall-style course development.
+        </p>
+        <p>
+            The &ldquo;Technical&rdquo; qualifier is key. Foodservice Systems sells complex industrial equipment &mdash; fryers, vent hoods, complete kitchen installations. The L&D specialist needs enough technical fluency to translate engineering specifications into learning content that works for diverse audiences, from German apprentices to international service partners.
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════ SECTION 5 ═══════════════ -->
+<hr class="section-divider" id="s5">
+<section>
+    <h2>V. Culture, Values &amp; Employee Sentiment</h2>
+
+    <p>
+        Franke articulates five core values. The one most directly relevant to L&D is <strong>&ldquo;We are curious&rdquo;</strong> &mdash; described as questioning the status quo, embracing growth together, and learning from the best. The others are:
+    </p>
+
+    <ul>
+        <li><strong>We are Pioneers</strong> &mdash; seeing change as opportunity</li>
+        <li><strong>We deliver Outstanding</strong> &mdash; highest quality in products and solutions</li>
+        <li><strong>We win Together</strong> &mdash; cross-functional, cross-regional collaboration</li>
+        <li><strong>We take Ownership</strong> &mdash; proactive responsibility</li>
+    </ul>
+
+    <p>
+        The employer branding tagline is <em>&ldquo;Opening up a world of opportunities,&rdquo;</em> while Coffee Systems uses <em>&ldquo;It's All About the Moment.&rdquo;</em> Franke describes itself as <em>&ldquo;a modern and dynamic family-owned multinational&rdquo;</em> fostering <em>&ldquo;an agile and collaborative environment where we continuously share expertise across regions, functions and divisions.&rdquo;</em>
+    </p>
+
+    <h3>What Employees Actually Report</h3>
+
+    <figure class="fullwidth">
+        <table class="fullwidth">
+            <thead>
+                <tr>
+                    <th>Platform</th>
+                    <th>Rating</th>
+                    <th>Sample</th>
+                    <th>Recommend</th>
+                    <th>Strongest</th>
+                    <th>Weakest</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Glassdoor (all)</td>
+                    <td>3.7 / 5</td>
+                    <td>~250 reviews</td>
+                    <td>67%</td>
+                    <td>Benefits, flexibility</td>
+                    <td>Compensation (3.2), career (3.3)</td>
+                </tr>
+                <tr>
+                    <td>Indeed (Coffee Systems UK)</td>
+                    <td>3.9 / 5</td>
+                    <td>&mdash;</td>
+                    <td>&mdash;</td>
+                    <td>International work environment</td>
+                    <td>Management quality</td>
+                </tr>
+                <tr>
+                    <td>Indeed (Foodservice US)</td>
+                    <td>3.6 / 5</td>
+                    <td>&mdash;</td>
+                    <td>&mdash;</td>
+                    <td>Team spirit</td>
+                    <td>Communication gaps</td>
+                </tr>
+            </tbody>
+        </table>
+        <figcaption>Employee review data as of early 2026. Note: these are aggregate scores across all roles and locations, not specific to Bad Sackingen.</figcaption>
+    </figure>
+
+    <p><strong>Recurring positives:</strong> good benefits (30 vacation days + 4 company holidays, employer-financed pension, flexible hours, 60/40 hybrid), friendly colleagues, international environment, and learning opportunities.</p>
+
+    <p><strong>Recurring criticisms:</strong> inconsistent management quality across teams, below-market compensation, communication gaps between management and employees, and limited internal promotion (preference for external hiring noted multiple times).<sup class="sidenote-ref"></sup><span class="sidenote">The &ldquo;limited internal promotion&rdquo; criticism is worth noting for your own career planning, but should absolutely not be raised during the Probetag. It does, however, strengthen the case for asking about growth opportunities and internal mobility in a way that feels natural rather than confrontational.</span></p>
+
+    <div class="analysis-block">
+        <div class="a-label">Analysis</div>
+        <p>
+            The 3.7/5 Glassdoor score positions Franke in the &ldquo;decent but not exceptional&rdquo; range for a mid-size manufacturer. The strongest scores around benefits and flexibility align with what the Bad Sackingen listing offers (hybrid work, generous vacation, pension). The compensation criticism (3.2/5) is worth being aware of for salary expectations, but is beyond the scope of a Probetag conversation. The &ldquo;learning opportunities&rdquo; appearing as a positive is encouraging for an L&D professional &mdash; it suggests the infrastructure exists and is valued.
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════ SECTION 6 ═══════════════ -->
+<hr class="section-divider" id="s6">
+<section>
+    <h2>VI. Market Forces Shaping the Training Need</h2>
+
+    <p>
+        Understanding industry context demonstrates you can connect L&D to business strategy &mdash; the single most important differentiator between a tactical training coordinator and a strategic L&D professional.
+    </p>
+
+    <h3>Digitalization &amp; IoT</h3>
+    <p>
+        Connected machines with two-way telemetry, remote monitoring, cloud-based fleet management, and over-the-air software updates are becoming table stakes. Franke's <strong>FrankeConnect</strong> platform and the new <strong>FrankeOS</strong> operating system exemplify this trend.<sup class="sidenote-ref"></sup><span class="sidenote">Every new digital feature creates new training content needs. FrankeOS is particularly significant &mdash; an operating system for commercial kitchen equipment implies software-level complexity that traditional equipment training doesn't cover. This is a direct L&D challenge.</span>
+    </p>
+
+    <h3>Labor Shortages in Hospitality</h3>
+    <p>
+        High turnover rates in QSR operations are driving demand for intuitive, self-service equipment requiring minimal training. Operators need machines that make new staff productive fast. This creates a direct L&D consideration: onboarding speed and intuitive training design become competitive advantages for Franke's customers.
+    </p>
+
+    <h3>Sustainability &amp; Regulation</h3>
+    <p>
+        EU deforestation regulations, energy efficiency mandates, and the plant-based milk revolution are reshaping product design. Franke holds SBTi-validated net-zero by 2050 targets and has been a UN Global Compact member since 2011. Each sustainability initiative creates knowledge gaps that training must address: new materials, new certifications, new customer education requirements.
+    </p>
+
+    <h3>Competitive Landscape</h3>
+    <p>In professional coffee: <strong>WMF/Schaerer</strong> (Groupe SEB, generally the volume leader), <strong>Thermoplan</strong> (exclusive Starbucks supplier), <strong>La Cimbali</strong>, <strong>De'Longhi/Eversys</strong> (acquired for $164M in January 2024), and <strong>La Marzocco</strong>. In foodservice equipment: <strong>Rational</strong>, <strong>Electrolux Professional</strong>, <strong>Welbilt</strong>, and specialized manufacturers.</p>
+
+    <div class="analysis-block">
+        <div class="a-label">Analysis</div>
+        <p>
+            The convergence of digitalization (FrankeOS/FrankeConnect), market expansion (convenience stores, supermarkets), and labor market pressures creates a <strong>structural increase in training demand</strong>. This is the business case for the role you're interviewing for. You should be prepared to articulate this connection: Franke's growth strategy depends on knowledge transfer at scale, and that's what L&D enables.
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════ SECTION 7 ═══════════════ -->
+<hr class="section-divider" id="s7">
+<section>
+    <h2>VII. Strategic Analysis: Three Hypotheses for the Probetag</h2>
+
+    <p>
+        Based on the evidence gathered, three strategic hypotheses should anchor your conversations during the Probetag. These are not talking points to recite &mdash; they are mental frameworks that should inform how you respond to questions and what questions you ask.
+    </p>
+
+    <h3>Hypothesis 1: &ldquo;We are Curious&rdquo; is the Value to Lead With</h3>
+    <p>
+        Franke's L&D philosophy, as articulated by Kirill Bourovoi, centers on <em>&ldquo;self-paced lifelong learning.&rdquo;</em> The company has invested meaningfully: LinkedIn Learning deployed globally since 2017, CoffeeHub for technical certification, the Franke Academy umbrella brand, university partnerships at St. Gallen, Neuchatel, and Bocconi. The <strong>&ldquo;We are curious&rdquo;</strong> value is not aspirational &mdash; it's backed by infrastructure. Position yourself as someone who builds on this foundation, understanding what exists and enhancing it systematically rather than proposing to reinvent the wheel.
+    </p>
+
+    <h3>Hypothesis 2: L&D is a Strategic Enabler, Not a Support Function</h3>
+    <p>
+        Franke is navigating three simultaneous challenges: market contraction (CHF 2.42B &rarr; 2.21B), expansion into new customer segments, and increasing product complexity (IoT, FrankeOS). Each generates concrete training needs &mdash; onboarding new customer types, upskilling technicians on digital platforms, scaling knowledge across 33 countries. Frame L&D as the <strong>mechanism through which Franke's strategic initiatives actually succeed</strong>. The company's own purpose statement &mdash; &ldquo;We transform change into opportunities&rdquo; &mdash; is essentially a description of what good L&D does.
+    </p>
+
+    <h3>Hypothesis 3: The Group-Wide LMS Project is Your Highest-Visibility Opportunity</h3>
+    <p>
+        The job listing explicitly names the group-wide LMS project. Cross-divisional, multi-country technology deployments are inherently complex and politically charged. Success in this area would give you visibility with Kirill Bourovoi's global L&D function, not just the local Foodservice Systems team. During the Probetag, ask specific questions about the LMS project's current phase, scope, and success metrics. This demonstrates both your technical understanding and your ability to think at the organizational level.
+    </p>
+
+    <div class="analysis-block">
+        <div class="a-label">The Unifying Frame</div>
+        <p>
+            All three hypotheses converge on a single principle: <strong>good L&D starts with understanding business problems, not creating courses.</strong> If you can demonstrate this mindset consistently during the Probetag &mdash; asking about business challenges before proposing learning solutions, connecting training to revenue and efficiency metrics, thinking about scalability across audiences and geographies &mdash; you will distinguish yourself from candidates who approach L&D as content production.
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════ SECTION 8 ═══════════════ -->
+<hr class="section-divider" id="s8">
+<section>
+    <h2>VIII. Factual Questions: What You Should Ask and Why</h2>
+
+    <p>
+        The following questions are designed to demonstrate three things: that you've done serious research, that you think strategically about L&D, and that you're genuinely curious about how Franke works. Each question includes the rationale &mdash; know why you're asking, even if you don't state the rationale out loud.
+    </p>
+
+    <h3>About the L&D Team &amp; Role</h3>
+
+    <div class="question-block">
+        <div class="q-label">Question 1</div>
+        <div class="q-text">&ldquo;How is technical training currently delivered to service partners and customers? What's the current split between digital and hands-on?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> Establishes the baseline. The answer reveals how mature the existing training operation is and where the biggest gaps lie. If the answer is &ldquo;mostly hands-on,&rdquo; there's a digitalization opportunity. If it's &ldquo;mostly digital,&rdquo; the opportunity is in effectiveness and engagement.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 2</div>
+        <div class="q-text">&ldquo;What tools and platforms does the L&D team currently use day-to-day?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> You know about LinkedIn Learning and can reference CoffeeHub as a model. This question lets you demonstrate that knowledge while discovering what else exists. The answer also reveals the team's technical maturity.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 3</div>
+        <div class="q-text">&ldquo;What are the biggest challenges in getting new staff or service partners up to speed on Franke equipment?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> This is the business-problem-first question. It shows you understand that L&D exists to solve operational challenges, not to produce content for its own sake. The answer will give you concrete problems you can reference in your follow-up conversation.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 4</div>
+        <div class="q-text">&ldquo;Who are the primary training audiences? Internal employees, external service partners, customer staff &mdash; or all three?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> Demonstrates that you understand audience segmentation &mdash; a core instructional design concept. Different audiences require different approaches, different access levels, and different success metrics.</div>
+    </div>
+
+    <h3>About the LMS Project</h3>
+
+    <div class="question-block">
+        <div class="q-label">Question 5</div>
+        <div class="q-text">&ldquo;What phase is the group-wide LMS project currently in? Is it in vendor selection, implementation, or adoption?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> The LMS project is explicitly mentioned in the job listing. This question shows you read the listing carefully and understand that LMS rollouts have distinct phases with different challenges. The answer determines what kind of contribution you'd be making.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 6</div>
+        <div class="q-text">&ldquo;How is success being measured for the LMS &mdash; adoption rates, completion rates, or business impact metrics?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> This is perhaps the most strategic question you can ask. It reveals whether Franke thinks about training in terms of activity metrics (completions) or business outcomes (performance improvement, error reduction). Your comfort with both types of measurement is itself a qualification.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 7</div>
+        <div class="q-text">&ldquo;Is the LMS intended to supplement LinkedIn Learning, or eventually consolidate with it?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> Shows platform strategy awareness. LinkedIn Learning has been in place since 2017; a new LMS either integrates with it or implies a transition. Understanding this relationship is critical for anyone joining the LMS project team.</div>
+    </div>
+
+    <h3>About Strategy &amp; Growth</h3>
+
+    <div class="question-block">
+        <div class="q-label">Question 8</div>
+        <div class="q-text">&ldquo;With the expansion into convenience stores and supermarkets, how does that change the L&D roadmap?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> This question directly connects market strategy to training needs. It demonstrates you've researched the division's strategic direction and immediately translated it into L&D implications. Few candidates will think to ask this.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 9</div>
+        <div class="q-text">&ldquo;How does L&D collaborate with the product and engineering teams when new products launch?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> Reveals the organizational integration of L&D. Is it reactive (engineering launches, then L&D scrambles to catch up) or proactive (L&D involved from the design phase)? The answer tells you about the team's maturity and influence.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 10</div>
+        <div class="q-text">&ldquo;Are there plans to adopt AI-powered learning tools or adaptive learning platforms?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> Forward-looking question that signals you're current on L&D trends. Be careful not to over-hype AI &mdash; frame it as a genuine interest in the team's technology roadmap rather than a buzzword play.</div>
+    </div>
+
+    <h3>About the Site &amp; Culture</h3>
+
+    <div class="question-block">
+        <div class="q-label">Question 11</div>
+        <div class="q-text">&ldquo;Could I see the production floor or other areas of the site? I'd love to understand the physical context of the equipment we'd be training people on.&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> Shows broad curiosity and a desire to understand the product in context. This is the &ldquo;We are curious&rdquo; value in action. It also demonstrates that you know effective technical training requires understanding the real-world environment, not just slide decks.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 12</div>
+        <div class="q-text">&ldquo;What does the apprenticeship program across 7 disciplines look like in practice? Is L&D involved in designing the curricula?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> The 45 apprentices and 7 disciplines are a distinctive feature of the Bad Sackingen site. Asking about them shows you've researched the location specifically, not just the company. The follow-up about L&D involvement reveals scope boundaries.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-label">Question 13</div>
+        <div class="q-text">&ldquo;How do the three divisions share L&D best practices with each other?&rdquo;</div>
+        <div class="q-rationale"><strong>Rationale:</strong> Tests whether the group-wide LMS project is creating genuine cross-divisional collaboration or whether divisions remain siloed. CoffeeHub's maturity as a training platform could be a model for Foodservice Systems &mdash; this question lets you explore that possibility without being presumptuous.</div>
+    </div>
+</section>
+
+<!-- ═══════════════ SECTION 9 ═══════════════ -->
+<hr class="section-divider" id="s9">
+<section>
+    <h2>IX. Risk Factors &amp; Open Questions</h2>
+
+    <p>
+        No preparation document is complete without acknowledging what you don't know. These are the gaps in the available evidence &mdash; areas where the Probetag itself is your best research opportunity.
+    </p>
+
+    <h3>Open Questions (for your own assessment, not to ask out loud)</h3>
+
+    <ul>
+        <li><strong>Team size and reporting line:</strong> How large is the Bad Sackingen L&D team? Does the role report to a local manager or to Kirill Bourovoi's global function? This determines your autonomy, visibility, and career trajectory.</li>
+        <li><strong>Part-time dynamics:</strong> The role is part-time. How do team meetings, project timelines, and stakeholder expectations accommodate this? Is the part-time structure by design (the work genuinely fits part-time hours) or by necessity (budget constraints)?</li>
+        <li><strong>Budget and resources:</strong> The revenue decline (CHF 2.42B &rarr; 2.21B) may create cost pressure. Is the L&D budget growing, stable, or contracting?</li>
+        <li><strong>LMS project politics:</strong> Group-wide technology projects are inherently political. Which divisions are leading, which are resisting, and where does Foodservice Systems stand?</li>
+        <li><strong>Compensation:</strong> Glassdoor rates Franke's compensation at 3.2/5. The listing does not include a salary range. This will need to be discussed, but the Probetag may not be the right moment.</li>
+        <li><strong>Internal promotion ceiling:</strong> Multiple Glassdoor reviews mention limited internal promotion and preference for external hires. For a part-time specialist role, this may or may not be relevant to your time horizon.</li>
+    </ul>
+
+    <div class="analysis-block">
+        <div class="a-label">Final Assessment</div>
+        <p>
+            The evidence suggests a genuine strategic role within a substantial division of a major Swiss multinational. The L&D infrastructure exists and is growing (LinkedIn Learning, Franke Academy, the LMS project). The market dynamics (digitalization, expansion, labor shortages) create structural demand for training. The cultural values (&ldquo;We are curious&rdquo;) align naturally with L&D work. The main uncertainties &mdash; team dynamics, budget trajectory, part-time practicalities &mdash; are exactly the things a Probetag is designed to reveal. Go in prepared, stay curious, and let the day answer the questions this document cannot.
+        </p>
+    </div>
+
+    <hr class="section-divider" style="margin-top: 56px;">
+
+    <p style="font-family: 'Source Sans 3', sans-serif; font-size: 0.82rem; color: var(--text-muted); margin-top: 28px; line-height: 1.5;">
+        <strong>Sources:</strong> Franke Group corporate website and annual publications; Franke Foodservice Systems division pages; Franke Coffee Systems product and training materials; Glassdoor and Indeed employee reviews; LinkedIn company profiles; SBTi registry; Forbes Global Billionaires List 2025; press releases (WESCO acquisition, Nokite acquisition, Mexico facility opening, MICE Innovation Award 2023, Kitchen Innovation Award 2023); DHBW Lorrach partnership references. All data verified as of February 2026. Some figures (particularly LinkedIn Learning usage) are from 2020 reports and may have evolved since.
+    </p>
+</section>
+
+</article>
+
+</body>
+</html>
